@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bilal Ahmad — Portfolio</title>
+<meta name="description" content="Bilal Ahmad — Software Engineer. Portfolio, resume and contact." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+<style>
+  :root{
+    --max-w:1100px;
+    --accent:#0b74de;
+    --muted:#666;
+    --bg:#fbfbfd;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    color:#111;
+    background:linear-gradient(180deg,#fff,#f7f9fc);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max-w);margin:36px auto;padding:24px}
+  header{display:flex;gap:20px;align-items:center}
+  .photo{width:110px;height:110px;border-radius:14px;flex:0 0 110px;overflow:hidden;background:#ddd}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  h1{margin:0;font-size:1.8rem}
+  p.lead{margin:6px 0;color:var(--muted)}
+  .roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{background:#fff;border:1px solid #e6eefb;padding:6px 10px;border-radius:999px;font-size:0.9rem;color:var(--accent)}
+  main{display:grid;grid-template-columns:1fr 320px;gap:28px;margin-top:28px}
+  .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(12,24,40,0.06)}
+  .about p{line-height:1.6;margin:0}
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .skill{padding:8px 10px;border-radius:8px;background:#f4f7fb;border:1px solid #e6eefb;font-size:0.9rem}
+  .projects{display:grid;gap:12px;margin-top:12px}
+  .project{display:flex;gap:12px;align-items:center}
+  .project .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:0 0 10px}
+  aside .contact-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.9rem}
+  @media(max-width:900px){
+    main{grid-template-columns:1fr}
+    .photo{width:96px;height:96px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="photo">
+        <!-- replace src with your headshot -->
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=60" alt="Profile photo">
+      </div>
+      <div>
+        <h1>Bilal Ahmad</h1>
+        <p class="lead">Software Engineer • AI / Web • Open to collaboration</p>
+        <div class="roles">
+          <span class="chip">Frontend</span>
+          <span class="chip">React</span>
+          <span class="chip">Python</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card about">
+          <h3>About</h3>
+          <p>Hi — I'm Bilal. I build user-focused web apps and small ML tools. I enjoy clean UI and simple, performant code. I also write about automation and teach myself new AI skills.</p>
+          <div class="skills" aria-label="Skills">
+            <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">React</span><span class="skill">Python</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>Selected projects</h3>
+          <div class="projects">
+            <div class="project"><div class="dot" aria-hidden></div><div><strong>Portfolio site</strong><div style="color:var(--muted)">Static site with GitHub Pages</div></div></div>
+            <div class="project"><div class="dot" aria-hidden></div><div><strong>Auto-invoicer</strong><div style="color:var(--muted)">Small Python automation for invoices</div></div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>Resume</h3>
+          <p style="margin:6px 0">Download my resume (PDF): <a class="btn" href="resume.pdf" download>Download</a></p>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Contact</h3>
+          <div class="contact-row"><strong>Email:</strong><a href="mailto:your.email@example.com">your.email@example.com</a></div>
+          <div class="contact-row"><strong>LinkedIn:</strong><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">/in/your-profile</a></div>
+          <p style="margin-top:12px">Or send a quick message:</p>
+          <!-- Simple contact form (mailto fallback) -->
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <label style="display:block;margin-bottom:6px"><input required name="name" placeholder="Your name" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb"></label>
+            <label style="display:block;margin:10px 0 6px"><input required name="email" type="email" placeholder="Email" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb"></label>
+            <label style="display:block;margin:10px 0 12px"><textarea required name="message" rows="4" placeholder="Message" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb"></textarea></label>
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <script>
+            function submitForm(e){
+              e.preventDefault();
+              const f = e.target;
+              // Use mailto fallback (works without server) - will open user's mail client.
+              const subject = encodeURIComponent('Website contact from ' + f.name.value);
+              const body = encodeURIComponent('Name: ' + f.name.value + '\\nEmail: ' + f.email.value + '\\n\\n' + f.message.value);
+              window.location.href = `mailto:your.email@example.com?subject=${subject}&body=${body}`;
+            }
+          </script>
+        </div>
+
+        <div style="height:18px"></div>
+        <div class="card">
+          <h3>Hosting</h3>
+          <p style="margin:6px 0;color:var(--muted)">Good quick hosts: GitHub Pages, Vercel, Netlify (free tiers available).</p>
+          <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </aside>
+    </main>
+
+    <footer>© <span id="year"></span> Bilal Ahmad — Built with HTML • Edit this page to make it yours.</footer>
+  </div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
